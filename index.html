@@ -54,45 +54,48 @@
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --surface-3: #eff6ff;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
-      --primary: #1d4ed8;
-      --primary-light: #2563eb;
-      --primary-soft: #dbeafe;
-      --accent: #0d9488;
-      --accent-soft: #ccfbf1;
-      --success: #059669;
-      --success-soft: #d1fae5;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --purple: #6d28d9;
-      --purple-soft: #ede9fe;
-      --radius: 14px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-      --shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 20px 45px -10px rgba(15, 23, 42, 0.18);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.48;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-
+--bg: #e9eff6;
+--surface: #ffffff;
+--surface-2: #f8fafc;
+--surface-3: #eff6ff;
+--border: #dbe4f0;
+--border-strong: #c3d1e4;
+--text: #0f172a;
+--text-secondary: #334155;
+--text-muted: #5b6b82;
+--primary: #1d4ed8;
+--primary-light: #2563eb;
+--primary-soft: #dbeafe;
+--accent: #0d9488;
+--accent-soft: #ccfbf1;
+--success: #059669;
+--success-soft: #d1fae5;
+--warning: #d97706;
+--warning-soft: #fef3c7;
+--danger: #dc2626;
+--danger-soft: #fee2e2;
+--purple: #6d28d9;
+--purple-soft: #ede9fe;
+--radius: 14px;
+--shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+--shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.09);
+--shadow-lg: 0 22px 48px -12px rgba(15, 23, 42, 0.20);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+background-color: #e9eff6;
+background-image:
+radial-gradient(at 12% 8%, rgba(37, 99, 235, 0.08) 0px, transparent 48%),
+radial-gradient(at 88% 14%, rgba(13, 148, 136, 0.08) 0px, transparent 46%),
+radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+background-size: 100% 100%, 100% 100%, 22px 22px;
+background-attachment: fixed;
+color: var(--text);
+line-height: 1.48;
+min-height: 100vh;
+-webkit-font-smoothing: antialiased;
+}
     .topbar {
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
@@ -821,6 +824,62 @@
       .exec-kpi, .exec-chart-box, table, tr { break-inside: avoid !important; }
       @page { size: letter portrait; margin: 0.3in; }
     }
+    /* Estilos adicionales para Iconos 3D HD y Reporte Consolidado Total */
+.tile-icon-3d {
+width: 54px;
+height: 54px;
+border-radius: 15px;
+display: flex;
+align-items: center;
+justify-content: center;
+transform: translateZ(26px);
+position: relative;
+border: 1px solid rgba(255, 255, 255, 0.75);
+box-shadow:
+0 10px 20px -5px rgba(15, 23, 42, 0.18),
+inset 0 2px 3px rgba(255, 255, 255, 0.85),
+inset 0 -3px 6px rgba(15, 23, 42, 0.12);
+transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile-3d:hover .tile-icon-3d {
+transform: translateZ(36px) scale(1.08) rotate(-2deg);
+}
+.tile-icon-3d svg {
+width: 32px;
+height: 32px;
+filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.22));
+}
+.cons-progress-wrap {
+background: #e2e8f0;
+height: 14px;
+border-radius: 999px;
+overflow: hidden;
+border: 1px solid #cbd5e1;
+}
+.cons-progress-fill {
+height: 100%;
+background: linear-gradient(90deg, #1d4ed8 0%, #0d9488 60%, #10b981 100%);
+border-radius: 999px;
+transition: width 0.35s ease;
+}
+@media print {
+body.printing-consolidado #tab-report { display: none !important; }
+body.printing-consolidado #routineConsolidadoModal {
+display: block !important;
+position: static !important;
+background: #ffffff !important;
+padding: 0 !important;
+}
+body.printing-consolidado #routineConsolidadoModal .modal-box {
+max-width: 100% !important;
+width: 100% !important;
+max-height: none !important;
+overflow: visible !important;
+box-shadow: none !important;
+border: none !important;
+padding: 0 !important;
+}
+}
   </style>
 </head>
 <body>
@@ -835,25 +894,18 @@
       </div>
     </div>
 
-    <div class="topbar-controls">
-      <span class="autosave-pill" id="saveStatus" title="Todos los cambios se guardan automaticamente en este navegador">
-        <span class="autosave-dot"></span>
-        <span id="saveStatusText">Guardado Automatico Activo</span>
-      </span>
-
-      <button class="btn-report-quick" onclick="openDataInspectorModal('files')" title="Ver Ficha Consolidado Total cargada, Data Central y Comparativa">
-        Visor de Data
-      </button>
-
-      <button class="btn-report-quick" onclick="switchToReportTab()" title="Ver Informe Ejecutivo listo para presentar, PDF o PNG">
-        Reporte Presentacion
-      </button>
-
-      <button class="btn-settings-main" onclick="openSettingsModal()" title="Abrir Centro de Configuraciones, Pegar Data Teorica y Cargar Consolidado Total">
-        <span class="gear-icon">⚙</span> Configuraciones
-      </button>
-    </div>
-  </header>
+  <div class="topbar-controls">
+<span class="autosave-pill" id="saveStatus" title="Todos los cambios se
+guardan automaticamente en este navegador">
+<span class="autosave-dot"></span>
+<span id="saveStatusText">Guardado Automatico Activo</span>
+</span>
+<button class="btn-settings-main" onclick="openSettingsModal()" title="Abrir
+Centro de Configuraciones, Visor de Data y Reportes">
+<span class="gear-icon">&#9881;</span> Configuraciones
+</button>
+</div>
+</header>
 
   <main class="container">
 
@@ -1462,76 +1514,64 @@
       </p>
 
       <div class="settings-grid-3d">
-        <button type="button" class="tile-3d" onclick="closeSettingsModal(); openPasteTheoreticalModal();">
-          <div class="tile-icon-3d" style="background:#fef3c7;color:#d97706;">1</div>
-          <div class="tile-title-3d">Pegar Data Teorica Principal (Excel)</div>
-          <div class="tile-desc-3d">Copia desde Excel y pega aqui toda la base teorica central en orden (Codigo_Producto Stellar, Código de Barra, Producto, Departamento, Grupo, Sub Grupo, Existencia Sistema (Ref.), costo unit).</div>
-          <span class="tile-badge-3d" style="background:#fffbeb;color:#b45309;">Paso 1 &bull; Pegar Ctrl+V (+ Costos)</span>
-        </button>
+<!-- 1. Pegar Data Teorica -->
+<button type="button" class="tile-3d" onclick="closeSettingsModal();
+openPasteTheoreticalModal();">
 
-        <button type="button" class="tile-3d" onclick="triggerFileInput('importConsolidadoFiles')">
-          <div class="tile-icon-3d" style="background:#dbeafe;color:#1e40af;">2</div>
-          <div class="tile-title-3d">Cargar Ficha (Solo CONSOLIDADO TOTAL)</div>
-          <div class="tile-desc-3d">Selecciona uno o varios Excel de conteo: extrae <strong>UNICAMENTE toda la pestana Consolidado Total</strong> y la suma/compara contra la data central.</div>
-          <span class="tile-badge-3d" style="background:#eff6ff;color:#1e40af;">Paso 2 &bull; Solo Consolidado Total</span>
-        </button>
+<div class="tile-icon-3d" style="background:linear-
+gradient(145deg,#fef3c7,#f59e0b);">
 
-        <button type="button" class="tile-3d" onclick="closeSettingsModal(); openDataInspectorModal('files');">
-          <div class="tile-icon-3d" style="background:#f3e8ff;color:#7e22ce;">3</div>
-          <div class="tile-title-3d">Visor de Data y Ficha Consolidado Total</div>
-          <div class="tile-desc-3d">Inspecciona cada fila extraida de la pestana Consolidado Total, la Base Teorica Central y la comparativa unificada con buscador y paginacion.</div>
-          <span class="tile-badge-3d" style="background:#faf5ff;color:#7e22ce;">Ver &amp; Comparar</span>
-        </button>
+<svg viewBox="0 0 36 36" fill="none">
+<defs>
+<linearGradient id="g3d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%"
+stop-color="#ffffff"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+</defs>
+<rect x="6" y="7" width="24" height="24" rx="5" fill="url(#g3d1)"/>
+<rect x="12" y="4" width="12" height="5" rx="2.5" fill="#92400e"/>
+<path d="M11 15h14M11 20h14M11 25h9" stroke="#b45309" stroke-width="2.4"
+stroke-linecap="round"/>
+</svg>
+</div>
+<div class="tile-title-3d">1. Pegar Data Teorica Principal (Excel)</div>
+<div class="tile-desc-3d">Pega desde Excel la base teorica central en orden con
+Existencia Sistema (Ref.) y costo unit ($).</div>
+<span class="tile-badge-3d" style="background:#fffbeb;color:#b45309;">Paso 1
+&bull; Pegar Ctrl+V</span>
+</button>
+<!-- 2. Cargar Ficha Consolidado Total -->
+<button type="button" class="tile-3d"
+onclick="triggerFileInput('importConsolidadoFiles')">
 
-        <button type="button" class="tile-3d" onclick="closeSettingsModal(); openAddModal();">
-          <div class="tile-icon-3d" style="background:#e0e7ff;color:#4338ca;">+</div>
-          <div class="tile-title-3d">Agregar SKU Manual</div>
-          <div class="tile-desc-3d">Registra un producto individual usando los Departamentos y Grupos oficiales de Stellar.</div>
-          <span class="tile-badge-3d" style="background:#eef2ff;color:#4338ca;">Registro Rapido</span>
-        </button>
+<div class="tile-icon-3d" style="background:linear-
+gradient(145deg,#dbeafe,#2563eb);">
 
-        <button type="button" class="tile-3d" onclick="closeSettingsModal(); exportExcel();">
-          <div class="tile-icon-3d" style="background:#d1fae5;color:#059669;">XLS</div>
-          <div class="tile-title-3d">Exportar Excel Valorizado</div>
-          <div class="tile-desc-3d">Descarga el libro .xlsx completo en USD ($) con inventario sincerado e incidencias.</div>
-          <span class="tile-badge-3d" style="background:#ecfdf5;color:#059669;">Archivo .XLSX</span>
-        </button>
+<svg viewBox="0 0 36 36" fill="none">
+<path d="M5 12a4 4 0 0 1 4-4h6l3 3h9a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H9a4 4 0
+0 1-4-4V12z" fill="#ffffff"/>
+<path d="M18 24V15m0 0-4 4m4-4 4 4" stroke="#1d4ed8" stroke-width="2.6"
+stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<div class="tile-title-3d">2. Cargar Ficha (CONSOLIDADO TOTAL)</div>
+<div class="tile-desc-3d">Extrae unicamente toda la pestana Consolidado Total
+de tus Excel y cruza contra la data central.</div>
+<span class="tile-badge-3d" style="background:#eff6ff;color:#1e40af;">Paso 2
+&bull; Importar Excel</span>
+</button>
+<!-- 3. REPORTE COMPLETO CONSOLIDADO TOTAL (GRAFICAS + FALTANTE) -->
+<button type="button" class="tile-3d" onclick="closeSettingsModal();
+openRoutineConsolidadoModal();">
 
-        <button type="button" class="tile-3d" onclick="closeSettingsModal(); exportExecutivePNG();">
-          <div class="tile-icon-3d" style="background:#ede9fe;color:#6d28d9;">PNG</div>
-          <div class="tile-title-3d">Descargar Reporte PNG Pro</div>
-          <div class="tile-desc-3d">Exporta imagen HD de hoja completa del Informe Ejecutivo con graficas listas para presentar.</div>
-          <span class="tile-badge-3d" style="background:#f5f3ff;color:#6d28d9;">Imagen HD</span>
-        </button>
+<div class="tile-icon-3d" style="background:linear-
+gradient(145deg,#ccfbf1,#0d9488);">
 
-        <button type="button" class="tile-3d" onclick="closeSettingsModal(); printExecutivePDF();">
-          <div class="tile-icon-3d" style="background:#e0f2fe;color:#0369a1;">PDF</div>
-          <div class="tile-title-3d">PDF / Imprimir Presentacion</div>
-          <div class="tile-desc-3d">Genera el documento ejecutivo multipagina a color ajustado al 100% de la hoja.</div>
-          <span class="tile-badge-3d" style="background:#f0f9ff;color:#0369a1;">Formato Gerencial</span>
-        </button>
-
-        <button type="button" class="tile-3d" onclick="closeSettingsModal(); openRoutineConsolidadoModal();">
-          <div class="tile-icon-3d" style="background:#f1f5f9;color:#0f172a;">TXT</div>
-          <div class="tile-title-3d">Reporte Rutinario de Consolidado</div>
-          <div class="tile-desc-3d">Genera un reporte sencillo y rutinario directo de la ficha de consolidado cargada (listo para copiar o descargar).</div>
-          <span class="tile-badge-3d" style="background:#f8fafc;color:#334155;">Ficha Consolidado</span>
-        </button>
-
-        <button type="button" class="tile-3d" onclick="closeSettingsModal(); downloadSelfHTML();">
-          <div class="tile-icon-3d" style="background:#ccfbf1;color:#0d9488;">HTML</div>
-          <div class="tile-title-3d">Guardar Respaldo HTML</div>
-          <div class="tile-desc-3d">Descarga este sistema con toda la data incrustada para llevar en pendrive.</div>
-          <span class="tile-badge-3d" style="background:#f0fdfa;color:#0f766e;">Copia Portatil</span>
-        </button>
-
-        <button type="button" class="tile-3d danger-tile" onclick="closeSettingsModal(); clearAllData();">
-          <div class="tile-icon-3d" style="background:#fee2e2;color:#dc2626;">!</div>
-          <div class="tile-title-3d" style="color:#b91c1c;">Limpiar / Borrar Toda la Data</div>
-          <div class="tile-desc-3d">Vacia por completo productos e incidencias (0 registros), listo para alimentar desde cero.</div>
-          <span class="tile-badge-3d" style="background:#fef2f2;color:#dc2626;">Dejar en Blanco</span>
-        </button>
-      </div>
+<svg viewBox="0 0 36 36" fill="none">
+<rect x="5" y="6" width="26" height="24" rx="5" fill="#ffffff"/>
+<rect x="10" y="18" width="4" height="8" rx="1.5" fill="#0d9488"/>
+<rect x="16" y="13" width="4" height="13" rx="1.5" fill="#1d4ed8"/>
+<rect x="22" y="10" width="4" height="16" rx="1.5" fill="#f59e0b"/>
+</svg>
+</div>
 
       <div class="import-diag-box">
         <div class="import-diag-header">
@@ -1553,22 +1593,161 @@
 
   <!-- ==================== MODAL REPORTE RUTINARIO DE CONSOLIDADO ==================== -->
   <div class="modal-backdrop" id="routineConsolidadoModal" onclick="if(event.target===this) closeRoutineConsolidadoModal()">
-    <div class="modal-box" style="max-width:740px;">
-      <div class="modal-header">
-        <h3>Reporte Rutinario — Ficha de Consolidado</h3>
-        <button class="modal-close" onclick="closeRoutineConsolidadoModal()" title="Cerrar">X</button>
+    <div class="modal-box" style="max-width:1160px;width:96%;background:#f8fafc;padding:20px;">
+      <style>
+        @media print {
+          body.printing-consolidado * { visibility: hidden !important; }
+          body.printing-consolidado #consolidadoReportSheet,
+          body.printing-consolidado #consolidadoReportSheet * { visibility: visible !important; }
+          body.printing-consolidado #consolidadoReportSheet {
+            position: fixed !important; left: 0 !important; top: 0 !important;
+            width: 100% !important; box-shadow: none !important; border: none !important;
+          }
+        }
+      </style>
+
+      <div class="modal-header no-print" style="background:#ffffff;padding:14px 18px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">
+        <h3>Reporte Completo — Consolidado Total (Teórico Stellar vs. Físico)</h3>
+        <div class="btn-group">
+          <select id="routineScopeSelect" class="btn" style="padding:7px 11px;font-weight:700;" onchange="renderConsolidadoVisualReport()">
+            <option value="ALL">Consolidado General Completo (Toda la Tienda)</option>
+          </select>
+          <button type="button" class="btn btn-purple" onclick="exportConsolidadoReportPNG()">Descargar PNG HD</button>
+          <button type="button" class="btn btn-primary" onclick="printConsolidadoReportPDF()">Imprimir / PDF</button>
+          <button type="button" class="modal-close" onclick="closeRoutineConsolidadoModal()" title="Cerrar">X</button>
+        </div>
       </div>
-      <div class="field-group" style="margin-bottom:12px;">
-        <label>Ficha de Consolidado Cargada</label>
-        <select id="routineFileSelect" onchange="renderRoutineConsolidadoText()"></select>
-      </div>
-      <div class="field-group" style="margin-bottom:14px;">
-        <label>Reporte Rutinario de Control</label>
-        <textarea id="routineConsolidadoOutput" rows="15" readonly style="font-family:Consolas,monospace;font-size:12px;line-height:1.45;background:#f8fafc;"></textarea>
-      </div>
-      <div class="btn-group" style="justify-content:flex-end;">
-        <button class="btn" onclick="copyRoutineConsolidadoText()">Copiar Reporte</button>
-        <button class="btn btn-primary" onclick="downloadRoutineConsolidadoTxt()">Descargar .TXT</button>
+
+      <!-- HOJA VISUAL DEL REPORTE DE CONSOLIDADO TOTAL -->
+      <div class="exec-sheet" id="consolidadoReportSheet">
+        <div class="exec-banner" style="background:linear-gradient(125deg, #0f172a 0%, #1e3a8a 55%, #0d9488 100%);">
+          <div class="exec-banner-left">
+            <span class="exec-tag">STELLAR AUDIT &bull; CONTROL DE CONTEO FÍSICO</span>
+            <h2>REPORTE DE CONSOLIDADO TOTAL DE INVENTARIO</h2>
+            <p>Sede: <strong>TIENDA CENTRO</strong> &bull; Comparativa Teórico Stellar vs. Conteo Físico y Pendientes por Contar</p>
+          </div>
+          <div class="exec-banner-right">
+            <strong id="consRepDate">--/--/2026</strong>
+            <div id="consRepScopeLabel">Alcance: Consolidado General</div>
+            <div id="consRepProgressHeader">0 / 0 SKUs Contados</div>
+          </div>
+        </div>
+
+        <div class="exec-body">
+          <!-- 1. INDICADORES CLAVE DE CONTEO -->
+          <div class="exec-section-title teal-title">1. Balance General de Unidades: Teórico Stellar vs. Conteo Físico</div>
+          <div class="exec-kpi-row">
+            <div class="exec-kpi">
+              <div class="ek-lbl">Existencia Teórica (Stellar)</div>
+              <div class="ek-val" id="consKpiSysUnits">0</div>
+              <div class="ek-sub" id="consKpiTotalSkus">0 SKUs en base central</div>
+            </div>
+            <div class="exec-kpi teal">
+              <div class="ek-lbl">Conteo Físico Total</div>
+              <div class="ek-val" id="consKpiPhysUnits">0</div>
+              <div class="ek-sub" id="consKpiAreaSub">Alm: 0 | Bod: 0 | Piso: 0</div>
+            </div>
+            <div class="exec-kpi amber">
+              <div class="ek-lbl">Diferencia Neta (Unidades)</div>
+              <div class="ek-val" id="consKpiDiffUnits">0</div>
+              <div class="ek-sub" id="consKpiShortOverSub">Falt: 0 u. | Sob: 0 u.</div>
+            </div>
+            <div class="exec-kpi purple">
+              <div class="ek-lbl">Avance de Conteo / Pendientes</div>
+              <div class="ek-val" id="consKpiPct">0.0%</div>
+              <div class="ek-sub" id="consKpiPendingSub">Faltan 0 SKUs por contar</div>
+            </div>
+          </div>
+
+          <!-- BARRA VISUAL DE AVANCE VS PENDIENTE -->
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:12px 15px;margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px;color:#0f172a;">
+              <span id="consBarLabelLeft">SKUs Sincerados / Contados: 0 (0.0%)</span>
+              <span id="consBarLabelRight" style="color:#b45309;">Faltan por Contar: 0 SKUs (0 unid. teóricas)</span>
+            </div>
+            <div style="height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;display:flex;">
+              <div id="consProgressBarFill" style="height:100%;width:0%;background:linear-gradient(90deg,#0d9488,#10b981);transition:width 0.35s ease;"></div>
+            </div>
+          </div>
+
+          <!-- 2. GRÁFICAS COMPARATIVAS -->
+          <div class="exec-section-title">2. Gráficas Comparativas: Teórico Stellar vs. Conteo Físico</div>
+          <div class="exec-charts-grid">
+            <div class="exec-chart-box">
+              <h4>
+                <span>Teórico Stellar vs. Físico por Departamento (Unid.)</span>
+                <span style="font-size:10.5px;color:#64748b;font-weight:600;">Índigo: Stellar | Turquesa: Físico</span>
+              </h4>
+              <div id="consSvgDeptUnits"></div>
+            </div>
+            <div class="exec-chart-box">
+              <h4>
+                <span>Estado del Conteo por SKUs (Sincerados vs. Por Contar)</span>
+                <span style="font-size:10.5px;color:#64748b;font-weight:600;">Progreso de Auditoría</span>
+              </h4>
+              <div id="consSvgStatusDonut"></div>
+            </div>
+          </div>
+
+          <!-- 3. TABLA CONSOLIDADA POR DEPARTAMENTO -->
+          <div class="exec-section-title teal-title">3. Resumen Consolidado por Departamento (Unidades y Avance)</div>
+          <div class="table-wrapper" style="margin-bottom:16px;box-shadow:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Departamento (Stellar)</th>
+                  <th class="num">Total SKUs</th>
+                  <th class="num">Contados</th>
+                  <th class="num">Por Contar</th>
+                  <th class="num">Avance %</th>
+                  <th class="num">Teórico Stellar (U.)</th>
+                  <th class="num">Conteo Físico (U.)</th>
+                  <th class="num">Dif. Unidades</th>
+                  <th class="num">Merma (U.)</th>
+                </tr>
+              </thead>
+              <tbody id="consDeptTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- 4. DETALLE DE LO QUE FALTA POR CONTAR -->
+          <div class="exec-section-title" style="color:#b45309;border-left-color:#d97706;">
+            4. Detalle de Productos Pendientes (Lo que Falta por Contar)
+          </div>
+          <div class="table-wrapper" style="margin-bottom:12px;box-shadow:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cód. Stellar</th>
+                  <th>Código de Barra</th>
+                  <th>Producto Pendiente por Contar</th>
+                  <th>Departamento / Grupo</th>
+                  <th class="num">Existencia Teórica Stellar</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="consPendingTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="signatures-grid">
+            <div class="sig-box">
+              <div class="sig-line"></div>
+              <strong>Analista de Inventario</strong>
+              <span>Control y Consolidación Stellar</span>
+            </div>
+            <div class="sig-box">
+              <div class="sig-line"></div>
+              <strong>Supervisor de Conteo</strong>
+              <span>Validación Física en Piso y Bodega</span>
+            </div>
+            <div class="sig-box">
+              <div class="sig-line"></div>
+              <strong>Gerencia Tienda Centro</strong>
+              <span>Conformidad de Avance</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2856,20 +3035,16 @@
     }
 
     function openRoutineConsolidadoModal() {
-      const sel = document.getElementById('routineFileSelect');
-      if (!loadedConsolidadoFiles.length) {
-        sel.innerHTML = '<option value="">Sin fichas de consolidado cargadas</option>';
-        document.getElementById('routineConsolidadoOutput').value =
-          'REPORTE RUTINARIO — FICHA DE CONSOLIDADO\n' +
-          'Sede: TIENDA CENTRO\n' +
-          'Estado: No hay fichas de consolidado cargadas todavia.';
-      } else {
-        sel.innerHTML = loadedConsolidadoFiles.map((f, i) =>
-          `<option value="${i}">${escapeHtml(f.fileName)} (${escapeHtml(f.sheetName || 'CONSOLIDADO TOTAL')} - ${escapeHtml(f.loadedAt || '')})</option>`
+      const sel = document.getElementById('routineScopeSelect');
+      let opts = '<option value="ALL">Consolidado General Completo (Toda la Tienda)</option>';
+      if (loadedConsolidadoFiles.length) {
+        opts += loadedConsolidadoFiles.map((f, i) =>
+          `<option value="FILE_${i}">Ficha Cargada: ${escapeHtml(f.fileName)} (${escapeHtml(f.sheetName || 'CONSOLIDADO TOTAL')})</option>`
         ).join('');
-        sel.value = '0';
-        renderRoutineConsolidadoText();
       }
+      sel.innerHTML = opts;
+      sel.value = 'ALL';
+      renderConsolidadoVisualReport();
       document.getElementById('routineConsolidadoModal').classList.add('open');
     }
 
@@ -2877,103 +3052,247 @@
       document.getElementById('routineConsolidadoModal').classList.remove('open');
     }
 
-    function buildRoutineConsolidadoText() {
-      const selVal = document.getElementById('routineFileSelect')?.value;
-      const f = (selVal !== '' && selVal !== undefined) ? loadedConsolidadoFiles[parseInt(selVal, 10)] : null;
-      const nowStr = new Date().toLocaleDateString('es-VE') + ' ' + new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
-
-      if (!f) {
-        return `REPORTE RUTINARIO DE CONSOLIDADO - TIENDA CENTRO\nFecha emision: ${nowStr}\nSin ficha de consolidado cargada.`;
+    function buildConsolidadoDeptBarsSVG(deptEntries) {
+      const top = deptEntries.slice(0, 8);
+      if (!top.length) {
+        return '<div style="padding:26px;text-align:center;color:#64748b;font-size:12px;">Sin departamentos para graficar.</div>';
       }
+      const maxVal = Math.max(1, ...top.map(([, d]) => Math.max(d.sysU, d.physU)));
+      const rowH = 34;
+      const svgH = top.length * rowH + 14;
+      const barMaxW = 210;
+      let svg = `<svg viewBox="0 0 460 ${svgH}" width="100%" style="display:block;font-family:'Segoe UI',sans-serif;">`;
 
-      const snaps = f.itemsSnapshot || [];
-      let almTotal = 0, bodTotal = 0, pisoTotal = 0, mermaTotal = 0, fisTotal = 0, sysTotal = 0;
-      const byDept = {};
+      top.forEach(([dep, d], idx) => {
+        const y0 = idx * rowH + 6;
+        const label = dep.length > 18 ? dep.slice(0, 17) + '...' : dep;
+        const wSys = Math.max(d.sysU > 0 ? 3 : 0, (d.sysU / maxVal) * barMaxW);
+        const wPhys = Math.max(d.physU > 0 ? 3 : 0, (d.physU / maxVal) * barMaxW);
 
-      snaps.forEach(r => {
-        const alm = Number(r.almacen) || 0;
-        const bod = Number(r.bodega) || 0;
-        const piso = Number(r.piso) || 0;
-        const mer = Number(r.merma) || 0;
-        const sys = Number(r.sistema) || 0;
-        const fis = round2(alm + bod + piso);
-
-        almTotal = round2(almTotal + alm);
-        bodTotal = round2(bodTotal + bod);
-        pisoTotal = round2(pisoTotal + piso);
-        mermaTotal = round2(mermaTotal + mer);
-        fisTotal = round2(fisTotal + fis);
-        sysTotal = round2(sysTotal + sys);
-
-        const dep = r.dep || 'SIN DEPARTAMENTO';
-        if (!byDept[dep]) byDept[dep] = { rows: 0, sys: 0, fis: 0, mer: 0 };
-        byDept[dep].rows++;
-        byDept[dep].sys = round2(byDept[dep].sys + sys);
-        byDept[dep].fis = round2(byDept[dep].fis + fis);
-        byDept[dep].mer = round2(byDept[dep].mer + mer);
+        svg += `<text x="6" y="${y0 + 16}" font-size="10.5" font-weight="700" fill="#0f172a">${escapeHtml(label)}</text>`;
+        svg += `<rect x="142" y="${y0 + 3}" width="${wSys.toFixed(1)}" height="9" rx="3" fill="#3b82f6"/>`;
+        svg += `<text x="${(147 + wSys).toFixed(1)}" y="${y0 + 11}" font-size="9.5" font-weight="700" fill="#1d4ed8">${fmtNum(d.sysU)}</text>`;
+        svg += `<rect x="142" y="${y0 + 15}" width="${wPhys.toFixed(1)}" height="9" rx="3" fill="#0d9488"/>`;
+        svg += `<text x="${(147 + wPhys).toFixed(1)}" y="${y0 + 23}" font-size="9.5" font-weight="700" fill="#0f766e">${fmtNum(d.physU)}</text>`;
       });
 
-      const difTotal = round2(fisTotal - sysTotal);
-      const lines = [
-        '============================================================',
-        'REPORTE RUTINARIO DE CONSOLIDADO — TIENDA CENTRO',
-        '============================================================',
-        `Fecha reporte : ${nowStr}`,
-        `Ficha         : ${f.fileName}`,
-        `Pestana       : ${f.sheetName || 'CONSOLIDADO TOTAL'}`,
-        `Cargado el    : ${f.loadedAt || '-'}`,
-        '------------------------------------------------------------',
-        `Total registros en ficha : ${fmtNum(snaps.length || f.rowsCount || 0)}`,
-        `Cruzados con base central: ${fmtNum(f.matchedCount || 0)} | Adicionales: ${fmtNum(f.addedCount || 0)}`,
-        `Existencia Sistema (Ref.): ${fmtNum(sysTotal)}`,
-        `Conteo Fisico Total      : ${fmtNum(fisTotal)} (Alm: ${fmtNum(almTotal)} | Bod: ${fmtNum(bodTotal)} | Piso: ${fmtNum(pisoTotal)})`,
-        `Merma en ficha           : ${fmtNum(mermaTotal)}`,
-        `Diferencia Neta (Unid.)  : ${difTotal > 0 ? '+' : ''}${fmtNum(difTotal)}`,
-        '------------------------------------------------------------',
-        'RESUMEN POR DEPARTAMENTO (FICHA CONSOLIDADO):'
-      ];
+      svg += '</svg>';
+      return svg;
+    }
 
-      Object.entries(byDept).forEach(([dep, d]) => {
-        const dDif = round2(d.fis - d.sys);
-        lines.push(
-          `• ${dep}: ${d.rows} items | Sist: ${fmtNum(d.sys)} | Fis: ${fmtNum(d.fis)} | Dif: ${dDif > 0 ? '+' : ''}${fmtNum(d.dif ?? dDif)} | Merma: ${fmtNum(d.mer)}`
-        );
+    function buildConsolidadoStatusDonutSVG(countedSkus, pendingSkus) {
+      const total = countedSkus + pendingSkus;
+      if (total <= 0) {
+        return '<div style="padding:26px;text-align:center;color:#64748b;font-size:12px;">Sin SKUs registrados en la base.</div>';
+      }
+      const cx = 88, cy = 86, r = 58, strokeW = 22;
+      const circ = 2 * Math.PI * r;
+      const dashCounted = (countedSkus / total) * circ;
+      const dashPending = (pendingSkus / total) * circ;
+      const pctCounted = ((countedSkus / total) * 100).toFixed(1);
+      const pctPending = ((pendingSkus / total) * 100).toFixed(1);
+
+      return `
+        <svg viewBox="0 0 390 175" width="100%" style="display:block;font-family:'Segoe UI',sans-serif;">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="${strokeW}" />
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#0d9488" stroke-width="${strokeW}"
+            stroke-dasharray="${dashCounted.toFixed(2)} ${circ.toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" />
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f59e0b" stroke-width="${strokeW}"
+            stroke-dasharray="${dashPending.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-dashCounted).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" />
+          <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">AVANCE</text>
+          <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">${pctCounted}%</text>
+
+          <rect x="182" y="46" width="12" height="12" rx="3" fill="#0d9488"/>
+          <text x="200" y="56" font-size="11.5" font-weight="800" fill="#0f172a">SKUs Contados / Sincerados</text>
+          <text x="200" y="72" font-size="11" font-weight="700" fill="#0d9488">${fmtNum(countedSkus)} SKUs (${pctCounted}%)</text>
+
+          <rect x="182" y="98" width="12" height="12" rx="3" fill="#f59e0b"/>
+          <text x="200" y="108" font-size="11.5" font-weight="800" fill="#0f172a">Faltan por Contar</text>
+          <text x="200" y="124" font-size="11" font-weight="700" fill="#d97706">${fmtNum(pendingSkus)} SKUs (${pctPending}%)</text>
+        </svg>
+      `;
+    }
+
+    function renderConsolidadoVisualReport() {
+      const scopeVal = document.getElementById('routineScopeSelect')?.value || 'ALL';
+      const now = new Date();
+      document.getElementById('consRepDate').textContent = now.toLocaleDateString('es-VE', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
       });
 
-      lines.push('============================================================');
-      return lines.join('\n');
-    }
+      let targetItems = [];
+      let scopeTitle = 'Consolidado General Completo (Base Central + Fichas)';
 
-    function renderRoutineConsolidadoText() {
-      const out = document.getElementById('routineConsolidadoOutput');
-      if (out) out.value = buildRoutineConsolidadoText();
-    }
-
-    function copyRoutineConsolidadoText() {
-      const txt = document.getElementById('routineConsolidadoOutput')?.value || '';
-      if (!txt) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast('Reporte rutinario copiado al portapapeles.')).catch(() => {
-          const ta = document.getElementById('routineConsolidadoOutput');
-          ta.select();
-          document.execCommand('copy');
-          showToast('Reporte rutinario copiado al portapapeles.');
-        });
+      if (scopeVal.startsWith('FILE_')) {
+        const fIdx = parseInt(scopeVal.replace('FILE_', ''), 10);
+        const fileRec = loadedConsolidadoFiles[fIdx];
+        if (fileRec) {
+          scopeTitle = `Ficha: ${fileRec.fileName} (${fileRec.sheetName || 'CONSOLIDADO TOTAL'})`;
+          const fileCodes = new Set((fileRec.itemsSnapshot || []).map(x => normCodeKey(x.codigo)).filter(Boolean));
+          targetItems = inventory.filter(x => fileCodes.has(normCodeKey(x.codigo)));
+          if (!targetItems.length) {
+            targetItems = (fileRec.itemsSnapshot || []).map(s => ({ ...s, sincerado: true }));
+          }
+        }
       } else {
-        const ta = document.getElementById('routineConsolidadoOutput');
-        ta.select();
-        document.execCommand('copy');
-        showToast('Reporte rutinario copiado al portapapeles.');
+        targetItems = inventory;
+      }
+
+      document.getElementById('consRepScopeLabel').textContent = scopeTitle;
+
+      let totalSkus = targetItems.length;
+      let countedSkus = 0;
+      let pendingSkus = 0;
+      let pendingSysUnits = 0;
+      let sysUnits = 0, physUnits = 0, almU = 0, bodU = 0, pisoU = 0, mermaU = 0;
+      let shortU = 0, overU = 0;
+
+      const deptMap = {};
+      const pendingList = [];
+
+      targetItems.forEach(item => {
+        const c = calcRow(item);
+        const isCounted = Boolean(item.sincerado || c.fisico > 0 || c.merma > 0);
+        if (isCounted) {
+          countedSkus++;
+        } else {
+          pendingSkus++;
+          pendingSysUnits = round2(pendingSysUnits + c.sistema);
+          pendingList.push({ item, sistema: c.sistema });
+        }
+
+        sysUnits = round2(sysUnits + c.sistema);
+        physUnits = round2(physUnits + c.fisico);
+        almU = round2(almU + c.almacen);
+        bodU = round2(bodU + c.bodega);
+        pisoU = round2(pisoU + c.piso);
+        mermaU = round2(mermaU + c.merma);
+
+        if (c.diff < 0) shortU = round2(shortU + Math.abs(c.diff));
+        else if (c.diff > 0) overU = round2(overU + c.diff);
+
+        const dep = item.dep || 'SIN DEPARTAMENTO';
+        if (!deptMap[dep]) {
+          deptMap[dep] = { skus: 0, counted: 0, pending: 0, sysU: 0, physU: 0, mermaU: 0 };
+        }
+        const d = deptMap[dep];
+        d.skus++;
+        if (isCounted) d.counted++;
+        else d.pending++;
+        d.sysU = round2(d.sysU + c.sistema);
+        d.physU = round2(d.physU + c.fisico);
+        d.mermaU = round2(d.mermaU + c.merma);
+      });
+
+      const diffUnits = round2(physUnits - sysUnits);
+      const pctAvance = totalSkus > 0 ? ((countedSkus / totalSkus) * 100) : 0;
+
+      document.getElementById('consRepProgressHeader').textContent = `${fmtNum(countedSkus)} / ${fmtNum(totalSkus)} SKUs (${pctAvance.toFixed(1)}%)`;
+      document.getElementById('consKpiSysUnits').textContent = fmtNum(sysUnits);
+      document.getElementById('consKpiTotalSkus').textContent = `${fmtNum(totalSkus)} SKUs evaluados`;
+
+      document.getElementById('consKpiPhysUnits').textContent = fmtNum(physUnits);
+      document.getElementById('consKpiAreaSub').textContent = `Alm: ${fmtNum(almU)} | Bod: ${fmtNum(bodU)} | Piso: ${fmtNum(pisoU)}`;
+
+      const diffEl = document.getElementById('consKpiDiffUnits');
+      diffEl.textContent = (diffUnits > 0 ? '+' : '') + fmtNum(diffUnits);
+      diffEl.style.color = diffUnits < 0 ? '#dc2626' : (diffUnits > 0 ? '#2563eb' : '#059669');
+      document.getElementById('consKpiShortOverSub').textContent = `Falt: -${fmtNum(shortU)} u. | Sob: +${fmtNum(overU)} u.`;
+
+      document.getElementById('consKpiPct').textContent = `${pctAvance.toFixed(1)}%`;
+      document.getElementById('consKpiPendingSub').textContent = `Faltan ${fmtNum(pendingSkus)} SKUs por contar`;
+
+      document.getElementById('consBarLabelLeft').textContent = `SKUs Contados / Sincerados: ${fmtNum(countedSkus)} (${pctAvance.toFixed(1)}%)`;
+      document.getElementById('consBarLabelRight').textContent = `Faltan por Contar: ${fmtNum(pendingSkus)} SKUs (${fmtNum(pendingSysUnits)} unid. teóricas)`;
+      document.getElementById('consProgressBarFill').style.width = `${Math.min(100, pctAvance).toFixed(1)}%`;
+
+      const deptEntries = Object.entries(deptMap).sort((a, b) => (b[1].sysU + b[1].physU) - (a[1].sysU + a[1].physU));
+      document.getElementById('consSvgDeptUnits').innerHTML = buildConsolidadoDeptBarsSVG(deptEntries);
+      document.getElementById('consSvgStatusDonut').innerHTML = buildConsolidadoStatusDonutSVG(countedSkus, pendingSkus);
+
+      const deptBody = document.getElementById('consDeptTableBody');
+      if (!deptEntries.length) {
+        deptBody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:16px;color:#64748b;">Sin datos disponibles.</td></tr>';
+      } else {
+        const rowsHtml = deptEntries.map(([dep, d]) => {
+          const dDif = round2(d.physU - d.sysU);
+          const dPct = d.skus > 0 ? ((d.counted / d.skus) * 100).toFixed(1) : '0.0';
+          return `
+            <tr>
+              <td><strong>${escapeHtml(dep)}</strong></td>
+              <td class="num">${fmtNum(d.skus)}</td>
+              <td class="num text-pos">${fmtNum(d.counted)}</td>
+              <td class="num" style="color:#d97706;font-weight:700;">${fmtNum(d.pending)}</td>
+              <td class="num"><strong>${dPct}%</strong></td>
+              <td class="num">${fmtNum(d.sysU)}</td>
+              <td class="num"><strong>${fmtNum(d.physU)}</strong></td>
+              <td class="num ${dDif < 0 ? 'text-neg' : (dDif > 0 ? 'text-pos' : '')}">${dDif > 0 ? '+' : ''}${fmtNum(dDif)}</td>
+              <td class="num" style="color:#b45309;">${fmtNum(d.mermaU)}</td>
+            </tr>`;
+        }).join('');
+
+        const totalRow = `
+          <tr style="background:#eff6ff;font-weight:800;border-top:2px solid #1d4ed8;">
+            <td>TOTAL CONSOLIDADO</td>
+            <td class="num">${fmtNum(totalSkus)}</td>
+            <td class="num text-pos">${fmtNum(countedSkus)}</td>
+            <td class="num" style="color:#d97706;">${fmtNum(pendingSkus)}</td>
+            <td class="num">${pctAvance.toFixed(1)}%</td>
+            <td class="num">${fmtNum(sysUnits)}</td>
+            <td class="num">${fmtNum(physUnits)}</td>
+            <td class="num ${diffUnits < 0 ? 'text-neg' : 'text-pos'}">${diffUnits > 0 ? '+' : ''}${fmtNum(diffUnits)}</td>
+            <td class="num" style="color:#b45309;">${fmtNum(mermaU)}</td>
+          </tr>`;
+        deptBody.innerHTML = rowsHtml + totalRow;
+      }
+
+      pendingList.sort((a, b) => Math.abs(b.sistema) - Math.abs(a.sistema));
+      const pendBody = document.getElementById('consPendingTableBody');
+      if (!pendingList.length) {
+        pendBody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:16px;color:#059669;font-weight:700;">100% Completado: No quedan productos pendientes por contar.</td></tr>';
+      } else {
+        const maxShow = 60;
+        const shown = pendingList.slice(0, maxShow);
+        let html = shown.map(({ item, sistema }) => `
+          <tr>
+            <td><strong>${escapeHtml(item.codigo)}</strong></td>
+            <td style="color:#64748b;">${escapeHtml(item.barra || '-')}</td>
+            <td>${escapeHtml(item.producto)}</td>
+            <td><strong>${escapeHtml(item.dep || '-')}</strong> / <small>${escapeHtml(item.grupo || '-')}</small></td>
+            <td class="num"><strong>${fmtNum(sistema)}</strong></td>
+            <td><span class="badge badge-warn">Por Contar</span></td>
+          </tr>`).join('');
+        if (pendingList.length > maxShow) {
+          html += `<tr><td colspan="6" style="text-align:center;padding:10px;background:#fffbeb;color:#92400e;font-weight:700;">... y ${fmtNum(pendingList.length - maxShow)} productos adicionales pendientes por contar (filtra "Pendientes por Sincerar" en la pestaña Auditoría SKU para ver el listado completo).</td></tr>`;
+        }
+        pendBody.innerHTML = html;
       }
     }
 
-    function downloadRoutineConsolidadoTxt() {
-      const txt = document.getElementById('routineConsolidadoOutput')?.value || buildRoutineConsolidadoText();
-      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
-      triggerDownload(blob, 'Reporte_Rutinario_Consolidado_Tienda_Centro.txt');
-      showToast('Reporte rutinario (.TXT) descargado.');
+    function exportConsolidadoReportPNG() {
+      if (typeof html2canvas === 'undefined') {
+        showToast('Use "Imprimir / PDF" para guardar en modo sin conexión.');
+        return;
+      }
+      showToast('Generando imagen HD del Reporte de Consolidado Total...');
+      setTimeout(() => {
+        const el = document.getElementById('consolidadoReportSheet');
+        html2canvas(el, { backgroundColor: '#ffffff', scale: 2, useCORS: true, windowWidth: 1180 }).then(canvas => {
+          canvas.toBlob(blob => {
+            triggerDownload(blob, 'Reporte_Consolidado_Total_Tienda_Centro.png');
+            showToast('Imagen PNG HD del Consolidado Total descargada.');
+          });
+        });
+      }, 250);
     }
 
+    function printConsolidadoReportPDF() {
+      document.body.classList.add('printing-consolidado');
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => document.body.classList.remove('printing-consolidado'), 500);
+      }, 200);
+    }
     function updateField(idx, field, val) {
       const num = parseFloat(val);
       inventory[idx][field] = isNaN(num) ? 0 : num;
