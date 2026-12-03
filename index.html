@@ -1199,8 +1199,8 @@
         <span id="saveStatusText">Guardado Automatico Activo</span>
       </span>
 
-      <button type="button" class="btn-backup-quick" id="btnCloudSync" onclick="manualCloudSync()" title="Sincronizar ahora con Google Drive" style="background:linear-gradient(135deg,#0284c7,#0369a1);">
-        <span>☁️</span> Sincronizar
+      <button type="button" class="btn-backup-quick" id="cloudSyncBtn" onclick="manualCloudSync()" title="Sincronizar ahora con Google Drive (Apps Script)">
+        <span>☁️</span> <span id="cloudSyncText">Nube: Listo</span>
       </button>
 
       <button type="button" class="btn-backup-quick" onclick="downloadSelfHTML()" title="Descargar respaldo HTML completo con toda la data incrustada">
@@ -1253,6 +1253,23 @@
         <span class="nav-btn-label">
           <span class="nav-btn-title">Auditoria Fisica &amp; Costos por SKU</span>
           <span class="nav-btn-sub">Detalle completo por articulo</span>
+        </span>
+      </button>
+
+      <!-- 2B. Progreso de Departamentos, Grupos y SKUs -->
+      <button type="button" class="tab-btn nav-btn-3d" data-tab="tab-progress-summary" onclick="switchTab('tab-progress-summary')">
+        <span class="nav-icon-3d" style="background:linear-gradient(145deg,#e0e7ff 0%,#6366f1 100%);">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="5" y="6" width="26" height="24" rx="5" fill="#312e81"/>
+            <rect x="7.5" y="8.5" width="21" height="19" rx="3" fill="#eef2ff"/>
+            <rect x="11" y="12" width="14" height="3.2" rx="1.6" fill="#10b981"/>
+            <rect x="11" y="17.5" width="10" height="3.2" rx="1.6" fill="#6366f1"/>
+            <rect x="11" y="23" width="6" height="3.2" rx="1.6" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <span class="nav-btn-label">
+          <span class="nav-btn-title">Progreso Dptos. y Grupos</span>
+          <span class="nav-btn-sub" id="progressSummaryTabSub">Llevamos vs. Faltan (SKUs)</span>
         </span>
       </button>
 
@@ -1620,6 +1637,7 @@
           <button class="btn" onclick="clearFilters()" title="Limpiar filtros">Limpiar</button>
           <button class="btn btn-success" onclick="openPasteTheoreticalModal()" title="Pegar Data Teorica Principal con Costos Unitarios">Pegar Teorica</button>
           <button class="btn btn-primary" onclick="openAddModal()" title="Agregar un SKU nuevo">+ SKU</button>
+          <button type="button" class="btn btn-warning" onclick="switchTab('tab-progress-summary')" title="Ver resumen de departamentos y grupos que llevamos y los que faltan con sus SKUs">Progreso Dptos / Grupos</button>
         </div>
       </div>
 
@@ -1664,6 +1682,79 @@
             <span id="pageIndicator" style="font-weight:700;color:var(--text);">Pag. 1</span>
             <button class="btn" id="nextPageBtn">Siguiente</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2B: PROGRESO DEPARTAMENTOS, GRUPOS Y SKUS ==================== -->
+    <section id="tab-progress-summary" class="tab-panel">
+      <div class="dash-mode-bar no-print" style="margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:16px;font-weight:800;color:var(--text);">Progreso Consolidado: Departamentos, Grupos y SKUs</h2>
+          <p style="margin:3px 0 0;font-size:12px;color:var(--text-secondary);">Vista centralizada de lo que llevamos auditado y lo que nos hace falta por departamento y grupo.</p>
+        </div>
+        <div class="btn-group" style="flex-wrap:wrap;">
+          <button type="button" class="btn" style="padding:6px 11px;font-size:12px;" onclick="toggleAllProgressDepts(true)">Expandir Grupos</button>
+          <button type="button" class="btn" style="padding:6px 11px;font-size:12px;" onclick="toggleAllProgressDepts(false)">Contraer Grupos</button>
+          <button type="button" class="btn btn-primary" style="padding:6px 11px;font-size:12px;" onclick="switchTab('tab-audit')">Ir a Auditoria SKU</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" style="margin-bottom:16px;">
+        <div class="kpi-card">
+          <div class="kpi-title">Departamentos (Avance)</div>
+          <div class="kpi-value" id="progKpiDeptsVal">0 / 0</div>
+          <div class="kpi-sub" id="progKpiDeptsSub">0 completados • 0 en progreso • 0 faltan</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Grupos (Avance)</div>
+          <div class="kpi-value" id="progKpiGroupsVal">0 / 0</div>
+          <div class="kpi-sub" id="progKpiGroupsSub">0 completados • 0 en progreso • 0 faltan</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">SKUs que Llevamos (Sincerados)</div>
+          <div class="kpi-value" style="color:#059669;" id="progKpiSkusDoneVal">0</div>
+          <div class="kpi-sub" id="progKpiSkusDoneSub">0.0% del catalogo auditado</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">SKUs que Nos Hacen Falta</div>
+          <div class="kpi-value" style="color:#dc2626;" id="progKpiSkusPendVal">0</div>
+          <div class="kpi-sub" id="progKpiSkusPendSub">0.0% pendiente por auditar</div>
+        </div>
+      </div>
+
+      <div class="filter-panel no-print" style="margin-bottom:16px;">
+        <div class="field-group" style="flex:2;min-width:220px;">
+          <label>Buscar Departamento o Grupo</label>
+          <input type="text" id="progressSearchInput" placeholder="Ej: MARKET, HIGIENE, HARINAS..." oninput="renderProgressSummary()" />
+        </div>
+        <div class="field-group" style="min-width:210px;">
+          <label>Filtrar Estado</label>
+          <select id="progressFilterSelect" onchange="renderProgressSummary()">
+            <option value="ALL">Todos (Llevamos y Faltan)</option>
+            <option value="DONE">Solo Completados (100%)</option>
+            <option value="PARTIAL">En Progreso (Parciales)</option>
+            <option value="PENDING">Solo Pendientes / Faltan (&lt; 100%)</option>
+            <option value="ZERO">Sin Iniciar (0%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(460px, 1fr));gap:16px;align-items:start;">
+        <div class="table-wrapper" style="padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #d1fae5;">
+            <h3 style="margin:0;font-size:14px;font-weight:800;color:#065f46;">Lo que Llevamos (Completados y En Progreso)</h3>
+            <span class="badge badge-ok" id="progDoneHeaderBadge">0 Dptos</span>
+          </div>
+          <div id="progressDoneContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+
+        <div class="table-wrapper" style="padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #fee2e2;">
+            <h3 style="margin:0;font-size:14px;font-weight:800;color:#991b1b;">Lo que Nos Hace Falta (Pendientes por Auditar)</h3>
+            <span class="badge badge-short" id="progPendingHeaderBadge">0 Dptos</span>
+          </div>
+          <div id="progressPendingContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
         </div>
       </div>
     </section>
@@ -2872,6 +2963,139 @@
       currentSavedAt = Number(snap.savedAt) || Date.now();
     }
 
+
+    // ==================== CLOUD SYNC (GOOGLE APPS SCRIPT + DRIVE) ====================
+    const CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbxe2UPmATY1ywWi3yUqgCwqipa_EdWQpaYAQnA9TvtG8csicm5shXqUyhKhHeL4xCuuZA/exec';
+    let cloudSyncInFlight = false;
+    let cloudPushTimer = null;
+    let lastCloudSyncedAt = 0;
+
+    function setCloudSyncStatus(text) {
+      const el = document.getElementById('cloudSyncText');
+      if (el) el.textContent = text;
+    }
+
+    async function cloudPull(silent = true) {
+      if (!CLOUD_SYNC_URL || cloudSyncInFlight) return false;
+      cloudSyncInFlight = true;
+      if (!silent) setCloudSyncStatus('Nube: Descargando...');
+      try {
+        const res = await fetch(CLOUD_SYNC_URL + '?t=' + Date.now(), { method: 'GET', redirect: 'follow' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && Array.isArray(data.inventory) && data.inventory.length > 0) {
+          const remoteSavedAt = Number(data.savedAt) || 0;
+          if (remoteSavedAt > (Number(currentSavedAt) || 0) || inventory.length === 0) {
+            applyStateSnapshot(data);
+            lastCloudSyncedAt = remoteSavedAt;
+            await idbPutSnapshot(buildCurrentSnapshotWithTimestamp(remoteSavedAt));
+            saveCompactLocalStorageFallback({ ...buildCurrentSnapshot(), savedAt: remoteSavedAt });
+            populateFilterDropdowns();
+            updateSkuDatalist();
+            refreshAll();
+            const t = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+            setCloudSyncStatus('Nube: Al día • ' + t);
+            if (!silent) showToast('Datos actualizados desde Google Drive.');
+            return true;
+          } else {
+            lastCloudSyncedAt = Math.max(lastCloudSyncedAt, remoteSavedAt);
+            const t = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+            setCloudSyncStatus('Nube: Al día • ' + t);
+            if (!silent) showToast('Tu inventario ya está al día con la nube.');
+            return false;
+          }
+        } else {
+          // Cloud is empty: initialize it with current local data if we have any
+          if (inventory.length > 0) {
+            cloudSyncInFlight = false;
+            return await cloudPush(true);
+          }
+          setCloudSyncStatus('Nube: Vacía');
+          return false;
+        }
+      } catch (err) {
+        console.warn('Error en cloudPull:', err);
+        setCloudSyncStatus('Nube: Sin conexión');
+        if (!silent) showToast('No se pudo conectar con Google Drive.');
+        return false;
+      } finally {
+        cloudSyncInFlight = false;
+      }
+    }
+
+    function buildCurrentSnapshotWithTimestamp(ts) {
+      currentSavedAt = ts;
+      return {
+        version: 'v4_idb',
+        savedAt: currentSavedAt,
+        inventory,
+        incidents,
+        loadedConsolidadoFiles,
+        lastImportSummary,
+        theoreticalMeta
+      };
+    }
+
+    async function cloudPush(silent = true) {
+      if (!CLOUD_SYNC_URL) return false;
+      if (cloudSyncInFlight) {
+        scheduleCloudPush();
+        return false;
+      }
+      cloudSyncInFlight = true;
+      setCloudSyncStatus('Nube: Guardando...');
+      try {
+        const payload = {
+          version: 'v4_idb',
+          savedAt: currentSavedAt || Date.now(),
+          inventory,
+          incidents,
+          loadedConsolidadoFiles,
+          lastImportSummary,
+          theoreticalMeta
+        };
+        const res = await fetch(CLOUD_SYNC_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        lastCloudSyncedAt = payload.savedAt;
+        const t = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+        setCloudSyncStatus('Nube: Al día • ' + t);
+        if (!silent) showToast('Guardado en Google Drive correctamente.');
+        return true;
+      } catch (err) {
+        console.warn('Error en cloudPush:', err);
+        setCloudSyncStatus('Nube: Error al subir');
+        if (!silent) showToast('Error al subir cambios a Google Drive.');
+        return false;
+      } finally {
+        cloudSyncInFlight = false;
+      }
+    }
+
+    function scheduleCloudPush() {
+      clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => {
+        cloudPush(true);
+      }, 2500);
+    }
+
+    async function manualCloudSync() {
+      const pulled = await cloudPull(false);
+      if (!pulled && inventory.length > 0 && (Number(currentSavedAt) || 0) > lastCloudSyncedAt) {
+        await cloudPush(false);
+      }
+    }
+
+    setInterval(() => {
+      if (!document.hidden && !cloudSyncInFlight && !cloudPushTimer) {
+        cloudPull(true);
+      }
+    }, 20000);
+
     async function initApp() {
       const emb = readEmbeddedPayload();
       let dbSnap = await idbGetSnapshot();
@@ -2899,16 +3123,12 @@
       populateFilterDropdowns();
       updateSkuDatalist();
       refreshAll();
-      await flushAutoSave(false, '', false);
+      await flushAutoSave(false);
 
       if (loadedFromEmbedded) {
         showToast(`Respaldo HTML cargado (${inventory.length.toLocaleString('es-VE')} SKUs y ${loadedConsolidadoFiles.length} fichas).`);
       }
-
-      syncFromCloud(true);
-      if (!window.__cloudSyncTimer) {
-        window.__cloudSyncTimer = setInterval(() => syncFromCloud(false), 15000);
-      }
+      cloudPull(true);
     }
 
     function loadEmbeddedData(loadInv = true, loadInc = true, loadFiles = true) {
@@ -2967,100 +3187,7 @@
       }
     }
 
-    const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbxe2UPmATY1ywWi3yUqgCwqipa_EdWQpaYAQnA9TvtG8csicm5shXqUyhKhHeL4xCuuZA/exec';
-    let cloudSyncInFlight = false;
-    let cloudPushPending = null;
-
-    async function pushToCloud(snapshot) {
-      if (!CLOUD_API_URL) return false;
-      const statusTextEl = document.getElementById('saveStatusText');
-      if (cloudSyncInFlight) {
-        cloudPushPending = snapshot;
-        return false;
-      }
-      cloudSyncInFlight = true;
-      try {
-        if (statusTextEl) statusTextEl.textContent = 'Sincronizando Drive...';
-        const res = await fetch(CLOUD_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(snapshot),
-          redirect: 'follow'
-        });
-        const data = await res.json();
-        if (data && data.ok) {
-          currentSavedAt = Number(data.savedAt) || Number(snapshot.savedAt) || Date.now();
-          const t = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          if (statusTextEl) statusTextEl.textContent = `En línea (Drive) • ${t} (${inventory.length.toLocaleString('es-VE')} SKUs)`;
-          return true;
-        }
-        throw new Error((data && data.error) || 'Error en Drive');
-      } catch (err) {
-        console.warn('Error subiendo a Drive:', err);
-        const t = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        if (statusTextEl) statusTextEl.textContent = `Local IDB (sin sync) • ${t}`;
-        return false;
-      } finally {
-        cloudSyncInFlight = false;
-        if (cloudPushPending) {
-          const next = cloudPushPending;
-          cloudPushPending = null;
-          pushToCloud(next);
-        }
-      }
-    }
-
-    async function syncFromCloud(isInitial = false) {
-      if (!CLOUD_API_URL || cloudSyncInFlight) return;
-      const statusTextEl = document.getElementById('saveStatusText');
-      try {
-        const metaRes = await fetch(`${CLOUD_API_URL}?action=meta&t=${Date.now()}`, { redirect: 'follow' });
-        const meta = await metaRes.json();
-        if (!meta || !meta.ok) return;
-
-        const cloudSavedAt = Number(meta.savedAt) || 0;
-        const localSavedAt = Number(currentSavedAt) || 0;
-
-        if (cloudSavedAt === 0 && inventory.length > 0 && isInitial) {
-          await pushToCloud(buildCurrentSnapshot());
-          return;
-        }
-
-        if (cloudSavedAt > localSavedAt) {
-          if (statusTextEl) statusTextEl.textContent = 'Descargando actualización...';
-          const getRes = await fetch(`${CLOUD_API_URL}?action=get&t=${Date.now()}`, { redirect: 'follow' });
-          const cloudSnap = await getRes.json();
-          if (cloudSnap && Array.isArray(cloudSnap.inventory) && cloudSnap.inventory.length > 0) {
-            applyStateSnapshot(cloudSnap);
-            currentSavedAt = Number(cloudSnap.savedAt) || cloudSavedAt;
-            try { await idbPutSnapshot(cloudSnap); } catch (e) {}
-            saveCompactLocalStorageFallback(cloudSnap);
-            populateFilterDropdowns();
-            updateSkuDatalist();
-            refreshAll();
-            const t = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            if (statusTextEl) statusTextEl.textContent = `En línea (Drive) • ${t} (${inventory.length.toLocaleString('es-VE')} SKUs)`;
-            showToast(`Actualizado desde Drive (${inventory.length.toLocaleString('es-VE')} SKUs, ${loadedConsolidadoFiles.length} fichas).`);
-          }
-        } else if (isInitial) {
-          if (localSavedAt > cloudSavedAt && inventory.length > 0) {
-            await pushToCloud(buildCurrentSnapshot());
-          } else {
-            const t = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            if (statusTextEl) statusTextEl.textContent = `En línea (Drive) • ${t} (${inventory.length.toLocaleString('es-VE')} SKUs)`;
-          }
-        }
-      } catch (err) {
-        console.warn('Error consultando Drive:', err);
-      }
-    }
-
-    async function manualCloudSync() {
-      showToast('Sincronizando con Google Drive...');
-      await syncFromCloud(true);
-    }
-
-    async function flushAutoSave(showNotification = false, customMsg = '', syncCloud = true) {
+    async function flushAutoSave(showNotification = false, customMsg = '') {
       const timeStr = new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       const statusTextEl = document.getElementById('saveStatusText');
       const snapshot = buildCurrentSnapshot();
@@ -3106,14 +3233,10 @@
         idbSaveInFlight = true;
         try { await idbPutSnapshot(nextSnap); } catch (e) {} finally { idbSaveInFlight = false; }
       }
-
-      if (syncCloud) {
-        currentSavedAt = Number(snapshot.savedAt) || Date.now();
-        pushToCloud(snapshot);
-      }
     }
 
     function autoSave(showNotification = false, customMsg = '') {
+      scheduleCloudPush();
       if (showNotification) {
         clearTimeout(autoSaveTimer);
         flushAutoSave(true, customMsg);
@@ -3563,6 +3686,7 @@
       renderShrinkageTable(summary);
       renderIncidentsTab();
       renderExecutiveReport(summary);
+      renderProgressSummary(summary);
     }
 
     function renderDashboard(s) {
@@ -5284,7 +5408,9 @@
           '#dashSvgDeptChart',
           '#repSvgDeptBars',
           '#repSvgDeptUnitsBars',
-          '#consolidadoStatusDonut'
+          '#consolidadoStatusDonut',
+          '#progressDoneContainer',
+          '#progressPendingContainer'
         ].forEach(sel => {
           const el = cloneDoc.querySelector(sel);
           if (el) el.innerHTML = '';
@@ -6029,6 +6155,198 @@
 
         document.getElementById('inspectorPaginationInfo').textContent = `Mostrando ${sourceRows.length ? start + 1 : 0}-${Math.min(start + inspectorPageSize, sourceRows.length)} de ${fmtNum(sourceRows.length)} SKUs`;
         document.getElementById('inspectorPageIndicator').textContent = `Pag. ${inspectorPage} / ${totalPages}`;
+      }
+    }
+
+    let progressExpandedDepts = new Set();
+
+    function toggleProgressDept(deptName) {
+      if (progressExpandedDepts.has(deptName)) {
+        progressExpandedDepts.delete(deptName);
+      } else {
+        progressExpandedDepts.add(deptName);
+      }
+      renderProgressSummary();
+    }
+
+    function toggleAllProgressDepts(expand) {
+      const s = computeSummary();
+      if (expand) {
+        (s.deptRows || []).forEach(([d]) => progressExpandedDepts.add(d));
+      } else {
+        progressExpandedDepts.clear();
+      }
+      renderProgressSummary(s);
+    }
+
+    function goToAuditFilter(deptName, groupName, statusVal) {
+      const fDept = document.getElementById('filterDept');
+      const fGroup = document.getElementById('filterGroup');
+      const fStatus = document.getElementById('filterStatus');
+      const fSearch = document.getElementById('filterSearch');
+      if (fSearch) fSearch.value = '';
+      if (fDept) {
+        fDept.value = deptName || '';
+        if (typeof updateGroupFilterOptions === 'function') updateGroupFilterOptions();
+      }
+      if (fGroup) fGroup.value = groupName || '';
+      if (fStatus) fStatus.value = statusVal || '';
+      currentPage = 1;
+      renderAuditTable();
+      switchTab('tab-audit');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderProgressSummary(summaryArg) {
+      const s = summaryArg || computeSummary();
+      const deptMap = Object.fromEntries(s.deptRows || []);
+      const deptNames = Object.keys(deptMap).sort();
+
+      let deptsDone = 0, deptsPartial = 0, deptsZero = 0;
+      let groupsTotal = 0, groupsDone = 0, groupsPartial = 0, groupsZero = 0;
+
+      deptNames.forEach(dep => {
+        const d = deptMap[dep];
+        if (d.skus > 0 && d.sinc === d.skus) deptsDone++;
+        else if (d.sinc > 0) deptsPartial++;
+        else deptsZero++;
+
+        Object.values(d.groups || {}).forEach(g => {
+          groupsTotal++;
+          if (g.skus > 0 && g.sinc === g.skus) groupsDone++;
+          else if (g.sinc > 0) groupsPartial++;
+          else groupsZero++;
+        });
+      });
+
+      const deptsLlevamos = deptsDone + deptsPartial;
+      const deptsFaltan = deptsPartial + deptsZero;
+      const groupsLlevamos = groupsDone + groupsPartial;
+      const groupsFaltan = groupsPartial + groupsZero;
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('progressSummaryTabSub', `${deptsDone}/${deptNames.length} Dptos • ${groupsDone}/${groupsTotal} Grupos`);
+      setTxt('progKpiDeptsVal', `${deptsDone} / ${deptNames.length}`);
+      setTxt('progKpiDeptsSub', `${deptsDone} al 100% • ${deptsPartial} en progreso • ${deptsZero} sin iniciar`);
+      setTxt('progKpiGroupsVal', `${groupsDone} / ${groupsTotal}`);
+      setTxt('progKpiGroupsSub', `${groupsDone} al 100% • ${groupsPartial} en progreso • ${groupsZero} sin iniciar`);
+      setTxt('progKpiSkusDoneVal', fmtNum(s.skusSincerados));
+      setTxt('progKpiSkusDoneSub', `${s.sinceradoPct.toFixed(1)}% de ${fmtNum(s.totalSkus)} SKUs`);
+      setTxt('progKpiSkusPendVal', fmtNum(s.skusPendientes));
+      const pendPct = s.totalSkus > 0 ? (s.skusPendientes / s.totalSkus * 100) : 0;
+      setTxt('progKpiSkusPendSub', `${pendPct.toFixed(1)}% del catalogo por auditar`);
+
+      const q = (document.getElementById('progressSearchInput')?.value || '').trim().toUpperCase();
+      const filterMode = document.getElementById('progressFilterSelect')?.value || 'ALL';
+
+      const matchesFilter = (sinc, total) => {
+        if (filterMode === 'DONE') return total > 0 && sinc === total;
+        if (filterMode === 'PARTIAL') return sinc > 0 && sinc < total;
+        if (filterMode === 'PENDING') return sinc < total;
+        if (filterMode === 'ZERO') return sinc === 0;
+        return true;
+      };
+
+      const doneList = [];
+      const pendingList = [];
+
+      deptNames.forEach(dep => {
+        const d = deptMap[dep];
+        const grpEntries = Object.entries(d.groups || {}).sort((a, b) => a[0].localeCompare(b[0]));
+        const deptMatchesQuery = !q || dep.toUpperCase().includes(q) || grpEntries.some(([gName]) => gName.toUpperCase().includes(q));
+        if (!deptMatchesQuery) return;
+        if (!matchesFilter(d.sinc, d.skus)) return;
+
+        if (d.sinc > 0) doneList.push({ dep, d, grpEntries });
+        if (d.pend > 0) pendingList.push({ dep, d, grpEntries });
+      });
+
+      setTxt('progDoneHeaderBadge', `${doneList.length} Dptos`);
+      setTxt('progPendingHeaderBadge', `${pendingList.length} Dptos`);
+
+      const buildDeptCard = (entry, mode) => {
+        const { dep, d, grpEntries } = entry;
+        const pct = d.skus > 0 ? (d.sinc / d.skus * 100) : 0;
+        const isDone = d.skus > 0 && d.sinc === d.skus;
+        const isExpanded = progressExpandedDepts.has(dep) || Boolean(q);
+        const badgeCls = isDone ? 'badge-ok' : (d.sinc > 0 ? 'badge-warn' : 'badge-short');
+        const badgeTxt = isDone ? '100% LISTO' : (d.sinc > 0 ? `${pct.toFixed(1)}% EN PROGRESO` : '0% SIN INICIAR');
+        const barColor = isDone ? '#10b981' : (d.sinc > 0 ? '#f59e0b' : '#ef4444');
+        const gDoneCount = grpEntries.filter(([, g]) => g.skus > 0 && g.sinc === g.skus).length;
+
+        const filteredGroups = grpEntries.filter(([gName, g]) => {
+          if (q && !dep.toUpperCase().includes(q) && !gName.toUpperCase().includes(q)) return false;
+          if (mode === 'done') return g.sinc > 0;
+          return g.pend > 0;
+        });
+
+        const groupsHtml = filteredGroups.map(([gName, g]) => {
+          const gPct = g.skus > 0 ? (g.sinc / g.skus * 100) : 0;
+          const gBadge = g.sinc === g.skus ? 'badge-ok' : (g.sinc > 0 ? 'badge-warn' : 'badge-short');
+          const targetStatus = g.pend > 0 ? 'PENDIENTE' : 'SINCERADO';
+          return `
+            <tr style="border-top:1px solid #e2e8f0;">
+              <td style="padding:5px 8px;font-size:12px;font-weight:600;">${escapeHtml(gName)}</td>
+              <td style="padding:5px 8px;font-size:12px;text-align:right;color:#059669;font-weight:700;">${fmtNum(g.sinc)}</td>
+              <td style="padding:5px 8px;font-size:12px;text-align:right;color:#dc2626;font-weight:700;">${fmtNum(g.pend)}</td>
+              <td style="padding:5px 8px;font-size:12px;text-align:right;">${fmtNum(g.skus)}</td>
+              <td style="padding:5px 8px;font-size:11px;text-align:center;"><span class="badge ${gBadge}">${gPct.toFixed(0)}%</span></td>
+              <td style="padding:5px 6px;text-align:center;">
+                <button type="button" class="btn" style="padding:2px 8px;font-size:11px;" data-dep="${escapeHtml(dep)}" data-grp="${escapeHtml(gName)}" data-st="${targetStatus}" onclick="goToAuditFilter(this.dataset.dep, this.dataset.grp, this.dataset.st)">Auditar</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div style="border:1px solid #cbd5e1;border-radius:10px;background:#ffffff;overflow:hidden;">
+            <div style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;" data-dep="${escapeHtml(dep)}" onclick="toggleProgressDept(this.dataset.dep)">
+              <div style="min-width:0;flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span style="font-weight:800;font-size:13px;color:var(--text);">${isExpanded ? '▼' : '▶'} ${escapeHtml(dep)}</span>
+                  <span class="badge ${badgeCls}" style="font-size:10.5px;">${badgeTxt}</span>
+                </div>
+                <div style="font-size:11.5px;color:var(--text-secondary);margin-top:3px;">
+                  SKUs: <strong style="color:#059669;">${fmtNum(d.sinc)}</strong> llevados / <strong style="color:#dc2626;">${fmtNum(d.pend)}</strong> faltan (Total: ${fmtNum(d.skus)}) &bull; Grupos: <strong>${gDoneCount}/${grpEntries.length}</strong> listos
+                </div>
+                <div style="height:6px;background:#e2e8f0;border-radius:999px;margin-top:5px;overflow:hidden;">
+                  <div style="height:100%;width:${pct.toFixed(1)}%;background:${barColor};"></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" style="padding:4px 9px;font-size:11px;white-space:nowrap;" data-dep="${escapeHtml(dep)}" data-st="${mode === 'pending' ? 'PENDIENTE' : ''}" onclick="event.stopPropagation();goToAuditFilter(this.dataset.dep, '', this.dataset.st)">Ver SKUs</button>
+            </div>
+            ${isExpanded ? `
+              <div style="padding:6px 10px 10px;overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;">
+                  <thead>
+                    <tr style="font-size:11px;color:var(--text-muted);text-align:left;">
+                      <th style="padding:4px 8px;">Grupo</th>
+                      <th style="padding:4px 8px;text-align:right;">Llevamos</th>
+                      <th style="padding:4px 8px;text-align:right;">Faltan</th>
+                      <th style="padding:4px 8px;text-align:right;">Total SKUs</th>
+                      <th style="padding:4px 8px;text-align:center;">%</th>
+                      <th style="padding:4px 6px;text-align:center;">Accion</th>
+                    </tr>
+                  </thead>
+                  <tbody>${groupsHtml || '<tr><td colspan="6" style="padding:8px;text-align:center;font-size:12px;color:var(--text-muted);">Sin grupos en esta vista</td></tr>'}</tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      };
+
+      const doneEl = document.getElementById('progressDoneContainer');
+      const pendEl = document.getElementById('progressPendingContainer');
+      if (doneEl) {
+        doneEl.innerHTML = doneList.length
+          ? doneList.map(e => buildDeptCard(e, 'done')).join('')
+          : '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:12.5px;">No hay departamentos con avance que coincidan con el filtro.</div>';
+      }
+      if (pendEl) {
+        pendEl.innerHTML = pendingList.length
+          ? pendingList.map(e => buildDeptCard(e, 'pending')).join('')
+          : '<div style="padding:18px;text-align:center;color:#059669;font-weight:700;font-size:12.5px;">Todo el catalogo filtrado esta 100% completado.</div>';
       }
     }
 
